@@ -424,11 +424,11 @@ export default async function handler(req: ApiRequest, res: ServerResponse): Pro
   try {
     const method = (req.method ?? "GET").toUpperCase();
     const url = new URL(req.url ?? "/", `http://${req.headers.host ?? "localhost"}`);
-    // Vercel adds the catch-all segments back as a query param; the query
-    // schemas are strict, so drop it before parsing filters.
-    for (const key of [...url.searchParams.keys()]) {
-      if (key.startsWith("...")) url.searchParams.delete(key);
-    }
+    // Vercel passes the matched route back as a query param: `...route` from
+    // the filesystem catch-all and `path` from the splat rewrite in
+    // vercel.json. The query schemas are strict, so drop them first.
+    url.searchParams.delete("...route");
+    url.searchParams.delete("path");
     const segments = url.pathname.replace(/^\/api\/?/, "").split("/").filter(Boolean);
     const route = `${method} /${segments.join("/")}`;
 
