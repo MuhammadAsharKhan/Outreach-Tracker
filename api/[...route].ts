@@ -9,17 +9,17 @@ import {
   verifySessionToken,
   SESSION_COOKIE,
   SESSION_TTL_SECONDS,
-} from "../lib/auth";
+} from "../lib/auth.js";
 import {
   DEFAULT_STATUS,
   OPEN_STATUSES,
   REPLIED_STATUSES,
   type Channel,
   type Status,
-} from "../lib/constants";
-import { exportFileName, toCsv } from "../lib/csv";
-import { isValidDate, todayUtc } from "../lib/dates";
-import { getDb } from "../lib/db";
+} from "../lib/constants.js";
+import { exportFileName, toCsv } from "../lib/csv.js";
+import { isValidDate, todayUtc } from "../lib/dates.js";
+import { getDb } from "../lib/db.js";
 import {
   HttpError,
   clientIp,
@@ -32,13 +32,13 @@ import {
   sendCsv,
   sendError,
   sendJson,
-} from "../lib/http";
-import { applyStatusRules } from "../lib/lead-rules";
+} from "../lib/http.js";
+import { applyStatusRules } from "../lib/lead-rules.js";
 import {
   clearFailedAttempts,
   isLockedOut,
   recordFailedAttempt,
-} from "../lib/rate-limit";
+} from "../lib/rate-limit.js";
 import {
   backupSchema,
   importSchema,
@@ -49,9 +49,9 @@ import {
   type LeadPatchInput,
   type LeadsQuery,
   undoSchema,
-} from "../lib/schemas";
-import { escapeRegex } from "../lib/search";
-import { clear, peek, save, take } from "../lib/undo";
+} from "../lib/schemas.js";
+import { escapeRegex } from "../lib/search.js";
+import { clear, peek, save, take } from "../lib/undo.js";
 
 interface LeadDoc {
   company: string;

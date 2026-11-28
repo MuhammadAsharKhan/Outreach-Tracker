@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { CHANNELS, STATUSES } from "./constants";
-import { isValidDate } from "./dates";
+import { CHANNELS, STATUSES } from "./constants.js";
+import { isValidDate } from "./dates.js";
 
 const dateOrEmpty = z.union([
   z.literal(""),

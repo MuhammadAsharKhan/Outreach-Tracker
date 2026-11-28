@@ -1,5 +1,5 @@
 import { MongoClient, type Db } from "mongodb";
-import { DATABASE_NAME } from "./constants";
+import { DATABASE_NAME } from "./constants.js";
 
 // One promise per warm serverless instance: cold starts reuse the connection
 // instead of opening a new one for every request.

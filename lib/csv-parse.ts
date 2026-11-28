@@ -4,8 +4,8 @@ import {
   STATUSES,
   type Channel,
   type Status,
-} from "./constants";
-import { isValidDate } from "./dates";
+} from "./constants.js";
+import { isValidDate } from "./dates.js";
 
 export interface ImportRow {
   company: string;

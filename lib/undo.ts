@@ -1,5 +1,5 @@
 import type { Db, Document, WithId } from "mongodb";
-import { HttpError } from "./http";
+import { HttpError } from "./http.js";
 
 export const UNDO_KINDS = ["import-replace", "delete-all"] as const;
 export type UndoKind = (typeof UNDO_KINDS)[number];

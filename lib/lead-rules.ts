@@ -1,5 +1,5 @@
-import { CLOSED_STATUSES, OPEN_STATUSES, type Status } from "./constants";
-import { addDays } from "./dates";
+import { CLOSED_STATUSES, OPEN_STATUSES, type Status } from "./constants.js";
+import { addDays } from "./dates.js";
 
 export interface StatusFields {
   status: Status;
